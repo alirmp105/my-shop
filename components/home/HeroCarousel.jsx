@@ -50,7 +50,7 @@ export default function HeroCarousel({ heroes = [] }) {
         className="flex transition-transform duration-700 ease-out motion-reduce:transition-none"
         style={{ transform: `translateX(-${current * 100}%)` }}
       >
-        {slides.map((slide, index) => (
+        {slides?.map((slide, index) => (
           <div key={slide._id || index} className="relative w-full shrink-0">
             <Link
               href={slide.button?.href || "#"}
@@ -113,7 +113,7 @@ export default function HeroCarousel({ heroes = [] }) {
             ‹
           </button>
           <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2">
-            {slides.map((slide, index) => (
+            {slides?.map((slide, index) => (
               <button
                 key={slide._id || index}
                 type="button"
