@@ -29,6 +29,10 @@ export interface ProductBrandRef {
   slug: string;
 }
 
+/**
+ * Product as exposed by the application/API.
+ * MongoDB ObjectIds and Date values are serialized before reaching this type.
+ */
 export interface Product {
   id: Id;
   name: string;
@@ -45,9 +49,17 @@ export interface Product {
   updatedAt: ISODateString;
 }
 
-export type CreateProductInput = z.infer<typeof productSchema>;
+/**
+ * Validated product data produced by productSchema.
+ * This is the schema output (after coercion/defaults), not the raw request body.
+ */
+export type CreateProductInput = z.output<typeof productSchema>;
 
-export type UpdateProductInput = z.infer<typeof productSchema>;
+/**
+ * The current project uses the same validation schema for create and update.
+ * Split this into a partial/update-specific schema if the API semantics change.
+ */
+export type UpdateProductInput = z.output<typeof productSchema>;
 
 export interface ProductSummary {
   id: Id;
