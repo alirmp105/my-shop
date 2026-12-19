@@ -27,11 +27,7 @@ export interface UpdateReviewInput {
   status?: ReviewStatus;
 }
 
-export interface ReviewSummary {
-  id: Id;
-  userId: Id;
-  rating: number;
-  title: string | null;
-  comment: string;
-  createdAt: ISODateString;
-}
+export type ReviewSummary = Pick<
+  Review,
+  "id" | "userId" | "rating" | "title" | "comment" | "createdAt"
+>;

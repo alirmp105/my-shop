@@ -1,6 +1,9 @@
 import { z } from "zod";
 
-import { brandCreateSchema, brandUpdateSchema } from "@/schemas/brandSchema";
+import {
+  brandCreateSchema,
+  brandUpdateSchema,
+} from "@/schemas/brandSchema";
 
 import type { Id, ISODateString } from "./common";
 
@@ -15,14 +18,13 @@ export interface Brand {
   updatedAt: ISODateString;
 }
 
-export type CreateBrandInput = z.infer<typeof brandCreateSchema>;
+export type CreateBrandInput = z.input<typeof brandCreateSchema>;
+export type CreateBrandData = z.output<typeof brandCreateSchema>;
 
-export type UpdateBrandInput = z.infer<typeof brandUpdateSchema>;
+export type UpdateBrandInput = z.input<typeof brandUpdateSchema>;
+export type UpdateBrandData = z.output<typeof brandUpdateSchema>;
 
-export interface BrandSummary {
-  id: Id;
-  nameFa: string;
-  nameEn: string;
-  slug: string;
-  image: string;
-}
+export type BrandSummary = Pick<
+  Brand,
+  "id" | "nameFa" | "nameEn" | "slug" | "image"
+>;

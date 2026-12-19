@@ -19,15 +19,23 @@ export interface Category {
   updatedAt: ISODateString;
 }
 
-export type CreateCategoryInput = z.infer<typeof categoryCreateSchema>;
+export type CreateCategoryInput = z.input<
+  typeof categoryCreateSchema
+>;
 
-export type UpdateCategoryInput = z.infer<typeof categoryUpdateSchema>;
+export type CreateCategoryData = z.output<
+  typeof categoryCreateSchema
+>;
 
-export interface CategorySummary {
-  id: Id;
-  nameFa: string;
-  nameEn: string;
-  slug: string;
-  image: string;
-  isActive: boolean;
-}
+export type UpdateCategoryInput = z.input<
+  typeof categoryUpdateSchema
+>;
+
+export type UpdateCategoryData = z.output<
+  typeof categoryUpdateSchema
+>;
+
+export type CategorySummary = Pick<
+  Category,
+  "id" | "nameFa" | "nameEn" | "slug" | "image" | "isActive"
+>;

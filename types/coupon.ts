@@ -6,6 +6,10 @@ import type { Id, ISODateString, Money } from "./common";
 
 export type CouponType = "fixed" | "percentage";
 
+/**
+ * Persisted coupon data serialized for application use.
+ * This represents the actual Coupon model fields.
+ */
 export interface Coupon {
   id: Id;
   code: string;
@@ -13,7 +17,6 @@ export interface Coupon {
   value: number;
   minPurchase: Money;
   maxDiscount: Money | null;
-  usageLimit: number | null;
   usedCount: number;
   expiresAt: ISODateString | null;
   isActive: boolean;
@@ -21,19 +24,29 @@ export interface Coupon {
   updatedAt: ISODateString;
 }
 
-type CouponSchemaOutput = z.infer<typeof couponSchema>;
+/**
+ * Raw input received from forms or API requests.
+ */
+export type CreateCouponInput = z.input<typeof couponSchema>;
 
-export type CreateCouponInput = Omit<CouponSchemaOutput, "expiresAt"> & {
-  expiresAt?: ISODateString | null;
-};
+/**
+ * Data after successful Zod validation.
+ * Note that expiresAt is a Date after z.coerce.date().
+ */
+export type CreateCouponData = z.output<typeof couponSchema>;
 
+/**
+ * PUT currently validates the complete coupon object,
+ * so this is not a Partial type.
+ */
 export type UpdateCouponInput = CreateCouponInput;
 
-export interface CouponSummary {
-  id: Id;
-  code: string;
-  type: CouponType;
-  value: number;
-  isActive: boolean;
-  expiresAt: ISODateString | null;
-}
+export type UpdateCouponData = CreateCouponData;
+
+/**
+ * Smaller representation for coupon lists.
+ */
+export type CouponSummary = Pick<
+  Coupon,
+  "id" | "code" | "type" | "value" | "isActive" | "expiresAt"
+>;
