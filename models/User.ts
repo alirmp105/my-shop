@@ -1,6 +1,6 @@
 // models/User.js
 
-import mongoose from "mongoose";
+import mongoose , { type InferSchemaType , type Model} from "mongoose";
 import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema(
@@ -44,9 +44,11 @@ const userSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
-userSchema.methods.comparePassword = async function (candidatePassword) {
+type UserDoc = InferSchemaType<typeof userSchema>;
+
+userSchema.methods.comparePassword = async function (candidatePassword:any) {
   return bcrypt.compare(candidatePassword, this.password);
 };
 
-export default mongoose.models.User ||
-  mongoose.model("User", userSchema);
+
+export default (mongoose.models.User as Model<UserDoc>) || mongoose.model<UserDoc>("User", userSchema);
